@@ -18,8 +18,8 @@
   --color-ink-600: #55524a;
   --color-white: #ffffff;
 
-  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
-  --font-sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Playfair Display", "Playfair Fallback", Georgia, "Times New Roman", serif;
+  --font-sans: Inter, "Inter Fallback", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
   --font-size-xs: 0.8rem;
   --font-size-sm: 0.9rem;
@@ -53,6 +53,15 @@
   --duration-fast: 0.15s;
   --duration-press: 0.1s;
 }
+
+/* Fallback fonts: Georgia and Arial resized to match Playfair and Inter, so text doesn't jump when the
+   web fonts arrive. Numbers measured from the real fonts on this site's own text (Dec 2026);
+   re-measure if the fonts change. Phones without Georgia/Arial (Android) skip these. */
+@font-face { font-family: "Playfair Fallback"; src: local("Georgia"); font-weight: 400 500; size-adjust: 100.69%; ascent-override: 107.26%; descent-override: 24.83%; line-gap-override: 0%; }
+@font-face { font-family: "Playfair Fallback"; src: local("Georgia Bold"), local("Georgia-Bold"); font-weight: 600 700; size-adjust: 87.9%; ascent-override: 122.87%; descent-override: 28.44%; line-gap-override: 0%; }
+@font-face { font-family: "Playfair Fallback"; src: local("Georgia Italic"), local("Georgia-Italic"); font-style: italic; font-weight: 400 500; size-adjust: 97.36%; ascent-override: 110.93%; descent-override: 25.68%; line-gap-override: 0%; }
+@font-face { font-family: "Inter Fallback"; src: local("Arial"), local("ArialMT"); font-weight: 400 500; size-adjust: 106.12%; ascent-override: 91.4%; descent-override: 22.62%; line-gap-override: 0%; }
+@font-face { font-family: "Inter Fallback"; src: local("Arial Bold"), local("Arial-BoldMT"); font-weight: 600 700; size-adjust: 100.6%; ascent-override: 96.42%; descent-override: 23.86%; line-gap-override: 0%; }
 
 /* ============ 2. SEMANTIC ============ */
 :root {
@@ -238,6 +247,12 @@ a { color: var(--color-link); text-underline-offset: 0.2em; }
   color: var(--color-inverse-text);
   text-decoration: none;
   border-bottom: 1px solid transparent;
+}
+/* Phones: the menu gets its own single row, so the header is the same height whichever font has
+   loaded (Inter is wider than the fallback and used to push "Contact" onto a second row) */
+@media (max-width: 719px) {
+  .site-nav { flex-basis: 100%; }
+  .site-nav ul { justify-content: space-between; gap: 0 var(--space-1); } /* still wraps if the reader enlarges text */
 }
 .site-nav a[aria-current="page"] { color: var(--color-inverse-accent); border-bottom-color: var(--color-inverse-accent); }
 
