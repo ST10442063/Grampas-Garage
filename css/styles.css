@@ -105,6 +105,7 @@
   --button-padding: var(--space-3) var(--space-6);
   --button-radius: var(--radius-sm);
   --button-ghost-bg-hover: color-mix(in srgb, var(--color-accent) 18%, transparent);
+  --whatsapp-bar-height: 56px;
 
   --card-bg: var(--color-inverse-bg);
   --card-text: var(--color-inverse-text);
@@ -297,6 +298,26 @@ a { color: var(--color-link); text-underline-offset: 0.2em; }
 }
 .btn-row { display: flex; flex-wrap: wrap; gap: var(--space-3); }
 
+/* Phones: WhatsApp pinned to the bottom of the screen, so a booking is one tap away anywhere on the page */
+.whatsapp-bar { display: none; }
+@media (max-width: 719px) {
+  .whatsapp-bar {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 10;
+    display: flex;
+    min-height: calc(var(--whatsapp-bar-height) + env(safe-area-inset-bottom));
+    padding: 0 var(--space-gutter) env(safe-area-inset-bottom);
+    border: 0;
+    border-radius: 0;
+    box-shadow: 0 -8px 24px -12px color-mix(in srgb, var(--color-green-900) 60%, transparent);
+  }
+  .whatsapp-bar:active { transform: none; }
+  .whatsapp-bar:focus-visible { outline-color: var(--color-inverse-bg); outline-offset: -6px; }
+  .site-footer { padding-bottom: calc(var(--whatsapp-bar-height) + env(safe-area-inset-bottom)); }
+  .hero .btn-ghost { display: none; } /* the bar already offers it on the same screen */
+}
+
 /* ============ HERO AND PAGE TITLES ============ */
 /* green with a double brass frame; the home hero adds the photo */
 .hero, .page-title {
@@ -356,6 +377,7 @@ a { color: var(--color-link); text-underline-offset: 0.2em; }
   flex-direction: column;
   background: var(--card-bg);
   color: var(--card-text);
+  text-decoration: none; /* home page cards are links to the car */
   border-radius: var(--card-radius);
   overflow: hidden;
   box-shadow: var(--card-shadow);
