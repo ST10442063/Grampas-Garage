@@ -52,6 +52,8 @@
   --radius-full: 50%;
   --duration-fast: 0.15s;
   --duration-press: 0.1s;
+  --duration-slow: 0.3s;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 /* Fallback fonts: Georgia and Arial resized to match Playfair and Inter, so text doesn't jump when the
@@ -68,7 +70,6 @@
   --color-bg: var(--color-cream-100);
   --color-bg-alt: var(--color-cream-200);
   --color-surface: var(--color-cream-50);
-  --color-surface-raised: var(--color-white);
   --color-border: var(--color-cream-300);
   --color-text: var(--color-ink-900);
   --color-text-muted: var(--color-ink-600);
@@ -78,7 +79,7 @@
   --color-accent-hover: var(--color-brass-400);
   --color-focus: var(--color-brass-500);
 
-  /* dark green areas: header, hero, page titles, call to action, footer */
+  /* dark green areas: header, hero, page titles, car cards, call to action, footer */
   --color-inverse-bg: var(--color-green-900);
   --color-inverse-bg-alt: var(--color-green-800);
   --color-inverse-text: var(--color-cream-100);
@@ -105,10 +106,15 @@
   --button-radius: var(--radius-sm);
   --button-ghost-bg-hover: color-mix(in srgb, var(--color-accent) 18%, transparent);
 
-  --card-bg: var(--color-surface-raised);
-  --card-border: 1px solid var(--color-border);
+  --card-bg: var(--color-inverse-bg);
+  --card-text: var(--color-inverse-text);
+  --card-text-muted: color-mix(in srgb, var(--color-inverse-text) 78%, transparent);
+  --card-accent: var(--color-inverse-accent);
+  --card-photo-ratio: 4 / 5;
+  --card-caption: linear-gradient(transparent, color-mix(in srgb, var(--color-inverse-bg) 94%, transparent) 55%);
+  --card-border: 1px solid var(--color-border); /* also the hairline for maps, tables and dividers */
   --card-radius: var(--radius-sm);
-  --card-padding: var(--space-6);
+  --card-padding: var(--space-5);
   --card-shadow:
     0 1px 2px color-mix(in srgb, var(--color-green-800) 6%, transparent),
     0 12px 28px -16px color-mix(in srgb, var(--color-green-800) 25%, transparent);
@@ -333,6 +339,9 @@ a { color: var(--color-link); text-underline-offset: 0.2em; }
 /* 4 items: 1, then 2x2, then 4 across, so no lone item on a row */
 @media (min-width: 600px) { .grid-4 { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 1000px) { .grid-4 { grid-template-columns: repeat(4, 1fr); } }
+/* 6 cars: 1, then 2 across, then 3 across */
+@media (min-width: 600px) { .grid-3 { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1000px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
 
 /* ============ PANEL ============ */
 .panel { background: var(--panel-bg); border: var(--panel-border); border-top: var(--panel-top); border-radius: var(--radius-sm); padding: var(--panel-padding); }
@@ -340,30 +349,45 @@ a { color: var(--color-link); text-underline-offset: 0.2em; }
 .icon { width: var(--size-tap); height: var(--size-tap); margin-bottom: var(--space-5); color: var(--color-heading); }
 
 /* ============ CAR CARD ============ */
+/* Tall photo with the car's name over it, then specs, then price beside Enquire */
 .card {
   display: flex;
   flex-direction: column;
   background: var(--card-bg);
-  border: var(--card-border);
+  color: var(--card-text);
   border-radius: var(--card-radius);
   overflow: hidden;
   box-shadow: var(--card-shadow);
 }
-.card img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
-.card-body { flex: 1; display: flex; flex-direction: column; gap: var(--space-3); padding: var(--card-padding); }
-.card-body h3 { margin: 0; }
-.card-body .btn { margin-top: auto; text-align: center; }
-.specs { list-style: none; margin: 0; padding: 0; font-size: var(--font-size-sm); color: var(--color-text-muted); }
-.price {
-  margin: 0 0 var(--space-3);
-  padding-top: var(--space-3);
-  border-top: var(--card-border);
-  font-family: var(--font-heading);
+.card-photo { position: relative; aspect-ratio: var(--card-photo-ratio); overflow: hidden; }
+.card-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--duration-slow) var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .card:hover .card-photo img { transform: scale(1.04); } }
+@media (prefers-reduced-motion: reduce) { .card-photo img { transition: none; } }
+.card-photo h3 {
+  position: absolute;
+  inset: auto 0 0;
+  margin: 0;
+  padding: var(--space-12) var(--card-padding) var(--space-4);
+  background: var(--card-caption);
   font-size: var(--font-size-xl);
-  font-weight: var(--font-weight-semibold);
-  color: var(--color-heading);
+  color: var(--card-text);
 }
-.price small { font-family: var(--font-body); font-size: var(--font-size-sm); font-weight: var(--font-weight-regular); color: var(--color-text-muted); }
+.card-photo h3 span { /* the year */
+  display: block;
+  margin-bottom: var(--space-1);
+  font-family: var(--font-body);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-wider);
+  color: var(--card-accent);
+}
+.card-body { flex: 1; display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-4) var(--card-padding) var(--card-padding); }
+.specs { list-style: none; margin: 0; padding: 0; font-size: var(--font-size-sm); color: var(--card-text-muted); }
+.specs li { display: inline; }
+.specs li + li::before { content: " \00B7  "; } /* middle dot; the escape eats one space */
+.card-action { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); margin-top: auto; }
+.price { margin: 0; font-family: var(--font-heading); font-size: var(--font-size-xl); font-weight: var(--font-weight-semibold); }
+.price small { font-family: var(--font-body); font-size: var(--font-size-sm); font-weight: var(--font-weight-regular); color: var(--card-text-muted); }
 
 /* ============ NUMBERED STEPS ============ */
 .steps { list-style: none; margin: 0; padding: 0; counter-reset: step; }

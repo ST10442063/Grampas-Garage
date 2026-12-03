@@ -17,7 +17,7 @@
     .sg-block > h2 { font-size: var(--font-size-xl); margin-bottom: var(--space-2); }
     .sg-block > p { margin: 0 0 var(--space-6); color: var(--color-text-muted); max-width: var(--width-prose); }
     .sg-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--space-4); }
-    .swatch { background: var(--card-bg); border: var(--card-border); border-radius: var(--radius-sm); overflow: hidden; font-size: var(--font-size-sm); }
+    .swatch { background: var(--color-white); border: var(--card-border); border-radius: var(--radius-sm); overflow: hidden; font-size: var(--font-size-sm); }
     .swatch::before { content: ""; display: block; height: 72px; background: var(--c); border-bottom: var(--card-border); }
     .swatch b { display: block; padding: var(--space-2) var(--space-3) 0; }
     .swatch .value { display: block; padding: 0 var(--space-3) var(--space-2); color: var(--color-text-muted); }
@@ -104,14 +104,13 @@
                 <tr data-token="--color-bg"><td><span class="chip"></span><code>--color-bg</code></td><td>cream-100</td><td>Page background</td></tr>
                 <tr data-token="--color-bg-alt"><td><span class="chip"></span><code>--color-bg-alt</code></td><td>cream-200</td><td>Alternate section background</td></tr>
                 <tr data-token="--color-surface"><td><span class="chip"></span><code>--color-surface</code></td><td>cream-50</td><td>Panels</td></tr>
-                <tr data-token="--color-surface-raised"><td><span class="chip"></span><code>--color-surface-raised</code></td><td>white</td><td>Car cards</td></tr>
                 <tr data-token="--color-border"><td><span class="chip"></span><code>--color-border</code></td><td>cream-300</td><td>Card and panel edges, dividers</td></tr>
                 <tr data-token="--color-text"><td><span class="chip"></span><code>--color-text</code></td><td>ink-900</td><td>Body text, button text</td></tr>
-                <tr data-token="--color-text-muted"><td><span class="chip"></span><code>--color-text-muted</code></td><td>ink-600</td><td>Labels, car specs, secondary text</td></tr>
-                <tr data-token="--color-heading"><td><span class="chip"></span><code>--color-heading</code></td><td>green-800</td><td>Headings, prices, icons, links</td></tr>
+                <tr data-token="--color-text-muted"><td><span class="chip"></span><code>--color-text-muted</code></td><td>ink-600</td><td>Labels, secondary text</td></tr>
+                <tr data-token="--color-heading"><td><span class="chip"></span><code>--color-heading</code></td><td>green-800</td><td>Headings, icons, links</td></tr>
                 <tr data-token="--color-accent"><td><span class="chip"></span><code>--color-accent</code></td><td>brass-500</td><td>Buttons, lines, panel tops, focus ring</td></tr>
                 <tr data-token="--color-accent-hover"><td><span class="chip"></span><code>--color-accent-hover</code></td><td>brass-400</td><td>Button hover</td></tr>
-                <tr data-token="--color-inverse-bg"><td><span class="chip"></span><code>--color-inverse-bg</code></td><td>green-900</td><td>Header, footer, hero</td></tr>
+                <tr data-token="--color-inverse-bg"><td><span class="chip"></span><code>--color-inverse-bg</code></td><td>green-900</td><td>Header, footer, hero, car cards</td></tr>
                 <tr data-token="--color-inverse-bg-alt"><td><span class="chip"></span><code>--color-inverse-bg-alt</code></td><td>green-800</td><td>Call-to-action band</td></tr>
                 <tr data-token="--color-inverse-text"><td><span class="chip"></span><code>--color-inverse-text</code></td><td>cream-100</td><td>Text on green</td></tr>
                 <tr data-token="--color-inverse-accent"><td><span class="chip"></span><code>--color-inverse-accent</code></td><td>brass-400</td><td>Brass text on green: labels, nav, italic words</td></tr>
@@ -127,8 +126,8 @@
           <div class="sg-row" data-token="--font-size-4xl"><code>4xl · hero title<br><span class="value"></span></code><p style="font: var(--font-weight-medium) var(--font-size-4xl)/var(--line-height-tight) var(--font-heading); color: var(--color-heading)">For your <em>wedding</em></p></div>
           <div class="sg-row" data-token="--font-size-3xl"><code>3xl · page title<br><span class="value"></span></code><p style="font: var(--font-weight-medium) var(--font-size-3xl)/var(--line-height-tight) var(--font-heading); color: var(--color-heading)">Our cars</p></div>
           <div class="sg-row" data-token="--font-size-2xl"><code>2xl · section heading<br><span class="value"></span></code><h2>Made for the big days</h2></div>
-          <div class="sg-row" data-token="--font-size-xl"><code>xl · logo, price<br><span class="value"></span></code><p class="price" style="border: 0; margin: 0; padding: 0">R____ <small>per hour</small></p></div>
-          <div class="sg-row" data-token="--font-size-lg"><code>lg · card heading<br><span class="value"></span></code><h3>1934 Singer 9 Le Mans</h3></div>
+          <div class="sg-row" data-token="--font-size-xl"><code>xl · logo, car name, price<br><span class="value"></span></code><p class="price">R____</p></div>
+          <div class="sg-row" data-token="--font-size-lg"><code>lg · panel heading<br><span class="value"></span></code><h3>Weddings</h3></div>
           <div class="sg-row" data-token="--font-size-md"><code>md · intro text<br><span class="value"></span></code><p class="lead">Arrive in a chauffeur-driven British classic.</p></div>
           <div class="sg-row" data-token="--font-size-base"><code>base · body<br><span class="value"></span></code><p>Your chauffeur arrives early and waits while you take your photos.</p></div>
           <div class="sg-row" data-token="--font-size-sm"><code>sm · buttons, specs<br><span class="value"></span></code><p style="font-size: var(--font-size-sm); color: var(--color-text-muted)">Seats 4 passengers · Minimum 3 hours</p></div>
@@ -175,15 +174,19 @@
           <p>Cards are for cars. Panels are for everything else. A numbered list of panels makes steps.</p>
           <div class="grid">
             <article class="card">
-              <img src="images/singer-le-mans.jpg" alt="Green 1934 Singer 9 Le Mans open tourer" width="1600" height="900" loading="lazy">
+              <div class="card-photo">
+                <img src="images/singer-le-mans-tall.jpg" alt="Green 1934 Singer 9 Le Mans open tourer" width="899" height="1600" loading="lazy" style="object-position: 50% 68%">
+                <h3><span>1934</span> Singer 9 Le Mans</h3>
+              </div>
               <div class="card-body">
-                <h3>1934 Singer 9 Le Mans</h3>
                 <ul class="specs">
                   <li>Colour: British racing green with black wings</li>
                   <li>Open-top tourer</li>
                 </ul>
-                <p class="price">R____ <small>per hour</small></p>
-                <a class="btn" href="#buttons">Enquire<span class="sr-only"> about the 1934 Singer 9 Le Mans</span></a>
+                <div class="card-action">
+                  <p class="price">R____ <small>/ hour</small></p>
+                  <a class="btn" href="#buttons">Enquire<span class="sr-only"> about the 1934 Singer 9 Le Mans</span></a>
+                </div>
               </div>
             </article>
             <div class="panel">
