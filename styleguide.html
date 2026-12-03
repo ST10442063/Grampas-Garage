@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Style guide | Grampas Garage</title>
+  <link rel="icon" href="images/logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    /* style-guide-only layout; everything shown on the page comes from css/styles.css */
+    .sg-block { margin-bottom: var(--space-12); }
+    .sg-block > h2 { font-size: var(--font-size-xl); margin-bottom: var(--space-2); }
+    .sg-block > p { margin: 0 0 var(--space-6); color: var(--color-text-muted); max-width: var(--width-prose); }
+    .sg-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--space-4); }
+    .swatch { background: var(--card-bg); border: var(--card-border); border-radius: var(--radius-sm); overflow: hidden; font-size: var(--font-size-sm); }
+    .swatch::before { content: ""; display: block; height: 72px; background: var(--c); border-bottom: var(--card-border); }
+    .swatch b { display: block; padding: var(--space-2) var(--space-3) 0; }
+    .swatch .value { display: block; padding: 0 var(--space-3) var(--space-2); color: var(--color-text-muted); }
+    .sg-table-wrap { overflow-x: auto; }
+    .sg-table { width: 100%; border-collapse: collapse; background: var(--color-surface); font-size: var(--font-size-sm); }
+    .sg-table th, .sg-table td { padding: var(--space-2) var(--space-3); border-bottom: var(--card-border); text-align: left; vertical-align: middle; }
+    .sg-table th { font-size: var(--font-size-xs); letter-spacing: var(--tracking-wide); text-transform: uppercase; color: var(--color-text-muted); }
+    .chip { display: inline-block; width: 1.25rem; height: 1.25rem; margin-right: var(--space-2); border: var(--card-border); border-radius: var(--radius-full); background: var(--c); vertical-align: middle; }
+    .sg-row { display: grid; grid-template-columns: minmax(8rem, 11rem) 1fr; gap: var(--space-4); align-items: center; padding: var(--space-3) 0; border-bottom: var(--card-border); }
+    .sg-row > p, .sg-row > h1, .sg-row > h2, .sg-row > h3 { margin: 0; }
+    .sg-row code { font-size: var(--font-size-xs); color: var(--color-text-muted); }
+    .sg-bar { display: block; width: var(--c); height: var(--space-4); background: var(--color-accent); }
+    .sg-dark { padding: var(--space-8); background: var(--color-inverse-bg); color: var(--color-inverse-text); border-radius: var(--radius-sm); }
+    .sg-dark .eyebrow { color: var(--color-inverse-accent); }
+    .sg-badges { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); }
+    .note { padding: var(--space-4) var(--space-5); background: var(--color-surface); border: var(--card-border); border-left: 3px solid var(--color-accent); border-radius: var(--radius-sm); }
+  </style>
+</head>
+<body>
+  <!-- shortcut: header/footer copied per page; move to a static site generator if pages grow past ~6 -->
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="index.html"><img class="badge" src="images/logo.jpg" alt="" width="56" height="56"> <span>Grampas Garage <small>Classic car hire</small></span></a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="cars.html">Our Cars</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-title">
+      <div class="wrap">
+        <p class="eyebrow">Design system</p>
+        <h1>Style guide</h1>
+        <p>The colours, type and building blocks used across the site. Change a token in css/styles.css and every page, including this one, follows.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+
+        <div class="sg-block">
+          <h2>Logo</h2>
+          <p>Always show the badge as a circle: give the image <code>class="badge"</code>, which trims the white corners. It works on green and on cream.</p>
+          <div class="sg-badges">
+            <div class="sg-dark sg-badges">
+              <img class="badge" src="images/logo.jpg" alt="Grampas Garage logo on green" width="112" height="112">
+              <img class="badge" src="images/logo.jpg" alt="" width="56" height="56">
+            </div>
+            <img class="badge" src="images/logo.jpg" alt="Grampas Garage logo on cream" width="112" height="112">
+          </div>
+        </div>
+
+        <div class="sg-block">
+          <h2>Colour: base values</h2>
+          <p>The raw palette, matched to the logo badge. Pages never use these directly; they go through the roles below.</p>
+          <div class="sg-swatches">
+            <div class="swatch" data-token="--color-green-900"><b>green-900</b><code class="value"></code></div>
+            <div class="swatch" data-token="--color-green-800"><b>green-800</b><code class="value"></code></div>
+            <div class="swatch" data-token="--color-brass-500"><b>brass-500</b><code class="value"></code></div>
+            <div class="swatch" data-token="--color-brass-400"><b>brass-400</b><code class="value"></code></div>
+            <div class="swatch" data-token="--color-cream-50"><b>cream-50</b><code class="value"></code></div>
+            <div class="swatch" data-token="--color-cream-100"><b>cream-100</b><code class="value"></code></div>
+            <div class="swatch" data-token="--color-cream-200"><b>cream-200</b><code class="value"></code></div>
+            <div class="swatch" data-token="--color-cream-300"><b>cream-300</b><code class="value"></code></div>
+            <div class="swatch" data-token="--color-ink-900"><b>ink-900</b><code class="value"></code></div>
+            <div class="swatch" data-token="--color-ink-600"><b>ink-600</b><code class="value"></code></div>
+            <div class="swatch" data-token="--color-white"><b>white</b><code class="value"></code></div>
+          </div>
+        </div>
+
+        <div class="sg-block">
+          <h2>Colour: roles</h2>
+          <p>What each colour is for. Rules in the stylesheet use these names, so swapping a role changes it everywhere.</p>
+          <div class="sg-table-wrap">
+            <table class="sg-table">
+              <thead><tr><th>Role</th><th>Base value</th><th>Used for</th></tr></thead>
+              <tbody>
+                <tr data-token="--color-bg"><td><span class="chip"></span><code>--color-bg</code></td><td>cream-100</td><td>Page background</td></tr>
+                <tr data-token="--color-bg-alt"><td><span class="chip"></span><code>--color-bg-alt</code></td><td>cream-200</td><td>Alternate section background</td></tr>
+                <tr data-token="--color-surface"><td><span class="chip"></span><code>--color-surface</code></td><td>cream-50</td><td>Panels</td></tr>
+                <tr data-token="--color-surface-raised"><td><span class="chip"></span><code>--color-surface-raised</code></td><td>white</td><td>Car cards</td></tr>
+                <tr data-token="--color-border"><td><span class="chip"></span><code>--color-border</code></td><td>cream-300</td><td>Card and panel edges, dividers</td></tr>
+                <tr data-token="--color-text"><td><span class="chip"></span><code>--color-text</code></td><td>ink-900</td><td>Body text, button text</td></tr>
+                <tr data-token="--color-text-muted"><td><span class="chip"></span><code>--color-text-muted</code></td><td>ink-600</td><td>Labels, car specs, secondary text</td></tr>
+                <tr data-token="--color-heading"><td><span class="chip"></span><code>--color-heading</code></td><td>green-800</td><td>Headings, prices, icons, links</td></tr>
+                <tr data-token="--color-accent"><td><span class="chip"></span><code>--color-accent</code></td><td>brass-500</td><td>Buttons, lines, panel tops, focus ring</td></tr>
+                <tr data-token="--color-accent-hover"><td><span class="chip"></span><code>--color-accent-hover</code></td><td>brass-400</td><td>Button hover</td></tr>
+                <tr data-token="--color-inverse-bg"><td><span class="chip"></span><code>--color-inverse-bg</code></td><td>green-900</td><td>Header, footer, hero</td></tr>
+                <tr data-token="--color-inverse-bg-alt"><td><span class="chip"></span><code>--color-inverse-bg-alt</code></td><td>green-800</td><td>Call-to-action band</td></tr>
+                <tr data-token="--color-inverse-text"><td><span class="chip"></span><code>--color-inverse-text</code></td><td>cream-100</td><td>Text on green</td></tr>
+                <tr data-token="--color-inverse-accent"><td><span class="chip"></span><code>--color-inverse-accent</code></td><td>brass-400</td><td>Brass text on green: labels, nav, italic words</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note" style="margin-top: var(--space-6)"><strong>Brass is never text on cream.</strong> It is too light to read there (about 2:1). On cream, brass is only for fills, lines and borders. Brass text is fine on green (about 5:1).</p>
+        </div>
+
+        <div class="sg-block">
+          <h2>Type</h2>
+          <p>Playfair Display for headings and prices, Inter for everything else. Sizes with a range grow with the screen.</p>
+          <div class="sg-row" data-token="--font-size-4xl"><code>4xl · hero title<br><span class="value"></span></code><p style="font: var(--font-weight-medium) var(--font-size-4xl)/var(--line-height-tight) var(--font-heading); color: var(--color-heading)">For your <em>wedding</em></p></div>
+          <div class="sg-row" data-token="--font-size-3xl"><code>3xl · page title<br><span class="value"></span></code><p style="font: var(--font-weight-medium) var(--font-size-3xl)/var(--line-height-tight) var(--font-heading); color: var(--color-heading)">Our cars</p></div>
+          <div class="sg-row" data-token="--font-size-2xl"><code>2xl · section heading<br><span class="value"></span></code><h2>Made for the big days</h2></div>
+          <div class="sg-row" data-token="--font-size-xl"><code>xl · logo, price<br><span class="value"></span></code><p class="price" style="border: 0; margin: 0; padding: 0">R____ <small>per hour</small></p></div>
+          <div class="sg-row" data-token="--font-size-lg"><code>lg · card heading<br><span class="value"></span></code><h3>1934 Singer 9 Le Mans</h3></div>
+          <div class="sg-row" data-token="--font-size-md"><code>md · intro text<br><span class="value"></span></code><p class="lead">Arrive in a chauffeur-driven British classic.</p></div>
+          <div class="sg-row" data-token="--font-size-base"><code>base · body<br><span class="value"></span></code><p>Your chauffeur arrives early and waits while you take your photos.</p></div>
+          <div class="sg-row" data-token="--font-size-sm"><code>sm · buttons, specs<br><span class="value"></span></code><p style="font-size: var(--font-size-sm); color: var(--color-text-muted)">Seats 4 passengers · Minimum 3 hours</p></div>
+          <div class="sg-row" data-token="--font-size-xs"><code>xs · labels<br><span class="value"></span></code><p class="eyebrow">The collection</p></div>
+        </div>
+
+        <div class="sg-block">
+          <h2>Spacing</h2>
+          <p>One scale for every gap, margin and padding.</p>
+          <div class="sg-row" data-token="--space-1"><code>space-1 · <span class="value"></span></code><span class="sg-bar"></span></div>
+          <div class="sg-row" data-token="--space-2"><code>space-2 · <span class="value"></span></code><span class="sg-bar"></span></div>
+          <div class="sg-row" data-token="--space-3"><code>space-3 · <span class="value"></span></code><span class="sg-bar"></span></div>
+          <div class="sg-row" data-token="--space-4"><code>space-4 · <span class="value"></span></code><span class="sg-bar"></span></div>
+          <div class="sg-row" data-token="--space-5"><code>space-5 · <span class="value"></span></code><span class="sg-bar"></span></div>
+          <div class="sg-row" data-token="--space-6"><code>space-6 · <span class="value"></span></code><span class="sg-bar"></span></div>
+          <div class="sg-row" data-token="--space-8"><code>space-8 · <span class="value"></span></code><span class="sg-bar"></span></div>
+          <div class="sg-row" data-token="--space-12"><code>space-12 · <span class="value"></span></code><span class="sg-bar"></span></div>
+        </div>
+
+        <div class="sg-block">
+          <h2>Buttons</h2>
+          <p>Brass for the main action, outlined for the rest. At least 48px tall so they are easy to tap.</p>
+          <div class="btn-row">
+            <a class="btn" href="#buttons">See our cars</a>
+            <a class="btn btn-ghost" href="#buttons">Check your date</a>
+          </div>
+          <div class="sg-dark btn-row" style="margin-top: var(--space-4)" id="buttons">
+            <a class="btn" href="#buttons">Call us</a>
+            <a class="btn btn-ghost" href="#buttons">WhatsApp us</a>
+          </div>
+        </div>
+
+        <div class="sg-block">
+          <h2>Section heading</h2>
+          <p>A label, a heading and a short brass line. Use one at the top of each section.</p>
+          <div class="section-head" style="margin: 0">
+            <p class="eyebrow">Occasions</p>
+            <h2>Made for the big days</h2>
+          </div>
+        </div>
+
+        <div class="sg-block">
+          <h2>Car card, panel and step</h2>
+          <p>Cards are for cars. Panels are for everything else. A numbered list of panels makes steps.</p>
+          <div class="grid">
+            <article class="card">
+              <img src="images/singer-le-mans.jpg" alt="Green 1934 Singer 9 Le Mans open tourer" width="1600" height="900" loading="lazy">
+              <div class="card-body">
+                <h3>1934 Singer 9 Le Mans</h3>
+                <ul class="specs">
+                  <li>Colour: British racing green with black wings</li>
+                  <li>Open-top tourer</li>
+                </ul>
+                <p class="price">R____ <small>per hour</small></p>
+                <a class="btn" href="#buttons">Enquire<span class="sr-only"> about the 1934 Singer 9 Le Mans</span></a>
+              </div>
+            </article>
+            <div class="panel">
+              <svg class="icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="29" r="11"/><circle cx="30" cy="29" r="11"/><path d="M15 13l3-4 3 4-3 4z"/></svg>
+              <h3>Weddings</h3>
+              <p>A panel with an optional line icon at the top.</p>
+            </div>
+            <ol class="steps">
+              <li class="panel">
+                <h3>Choose your car</h3>
+                <p>Inside <code>ol.steps</code>, panels number themselves.</p>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Show each token's live value and colour, so this page always matches css/styles.css
+    const root = getComputedStyle(document.documentElement);
+    document.querySelectorAll('[data-token]').forEach(el => {
+      el.style.setProperty('--c', `var(${el.dataset.token})`);
+      const out = el.querySelector('.value');
+      if (out) out.textContent = root.getPropertyValue(el.dataset.token).trim();
+    });
+  </script>
+</body>
+</html>

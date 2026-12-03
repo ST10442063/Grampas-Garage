@@ -3,15 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Grampa’s Garage | Classic British car hire for weddings and matric dances</title>
-  <meta name="description" content="Hire a chauffeur-driven classic British car by the hour for your wedding or matric dance. Rolls-Royce, Bentley, Jaguar and more.">
+  <title>Grampas Garage | Classic British car hire for weddings and matric dances</title>
+  <meta name="description" content="Hire a chauffeur-driven classic British car by the hour for your wedding or matric dance.">
+  <link rel="icon" href="images/logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
   <!-- shortcut: header/footer copied per page; move to a static site generator if pages grow past ~6 -->
   <header class="site-header">
     <div class="wrap">
-      <a class="logo" href="index.html">Grampa’s <span>Garage</span></a>
+      <a class="logo" href="index.html"><img class="badge" src="images/logo.jpg" alt="" width="56" height="56"> <span>Grampas Garage <small>Classic car hire</small></span></a>
       <nav class="site-nav" aria-label="Main">
         <ul>
           <li><a href="index.html" aria-current="page">Home</a></li>
@@ -26,8 +30,9 @@
   <main>
     <section class="hero">
       <div class="wrap">
-        <h1>Classic British cars for your wedding or matric dance</h1>
-        <p>Arrive in a chauffeur-driven Rolls-Royce, Bentley or Jaguar, hired by the hour and polished to a shine.</p>
+        <p class="eyebrow">Weddings · Matric dances</p>
+        <h1>Classic British cars for your <em>wedding</em> or <em>matric dance</em></h1>
+        <p>Arrive in a chauffeur-driven British classic, hired by the hour and polished to a shine.</p>
         <div class="btn-row">
           <a class="btn" href="cars.html">See our cars</a>
           <a class="btn btn-ghost" href="contact.html">Check your date</a>
@@ -37,13 +42,18 @@
 
     <section class="section">
       <div class="wrap">
-        <h2 class="center">Made for the big days</h2>
+        <div class="section-head">
+          <p class="eyebrow">Occasions</p>
+          <h2>Made for the big days</h2>
+        </div>
         <div class="grid">
           <div class="panel">
+            <svg class="icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="29" r="11"/><circle cx="30" cy="29" r="11"/><path d="M15 13l3-4 3 4-3 4z"/></svg>
             <h3>Weddings</h3>
             <p>Make the arrival and the getaway something your guests remember. Your chauffeur arrives early and waits while you take your photos.</p>
           </div>
           <div class="panel">
+            <svg class="icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 15v18l16-6v-6zM43 15v18l-16-6v-6z"/><rect x="21" y="20" width="6" height="8" rx="1.5"/></svg>
             <h3>Matric dance</h3>
             <p>Give your matric the entrance everyone talks about, with time for photos at home before the drive to the venue. Parents can relax: our chauffeur does the driving.</p>
           </div>
@@ -53,13 +63,16 @@
 
     <section class="section section-alt">
       <div class="wrap">
-        <h2 class="center">Some of our cars</h2>
+        <div class="section-head">
+          <p class="eyebrow">The collection</p>
+          <h2>Some of our cars</h2>
+        </div>
         <!-- TODO: keep these three cards in step with the first three on cars.html -->
         <div class="grid">
           <article class="card">
-            <img src="images/placeholder.svg" alt="1962 Rolls-Royce Silver Cloud II" width="800" height="600" loading="lazy">
+            <img src="images/singer-le-mans.jpg" alt="Green 1934 Singer 9 Le Mans open tourer with black wings and chrome headlamps, parked on a tree-lined street" width="1600" height="900" loading="lazy">
             <div class="card-body">
-              <h3>1962 Rolls-Royce Silver Cloud II</h3>
+              <h3>1934 Singer 9 Le Mans</h3>
               <p class="price">R____ <small>per hour</small></p>
             </div>
           </article>
@@ -78,13 +91,16 @@
             </div>
           </article>
         </div>
-        <p class="center"><a class="btn" href="cars.html">See all our cars</a></p>
+        <p class="section-foot"><a class="btn" href="cars.html">See all our cars</a></p>
       </div>
     </section>
 
     <section class="section">
       <div class="wrap">
-        <h2 class="center">How booking works</h2>
+        <div class="section-head">
+          <p class="eyebrow">Simple booking</p>
+          <h2>How booking works</h2>
+        </div>
         <ol class="steps grid">
           <li class="panel">
             <h3>Choose your car</h3>
@@ -109,7 +125,7 @@
         <!-- TODO: replace placeholder phone number and email -->
         <div class="btn-row">
           <a class="btn" href="tel:+27820000000">Call 082 000 0000</a>
-          <a class="btn btn-ghost" href="https://wa.me/27820000000?text=Hi%20Grampa%27s%20Garage%2C%20I%27d%20like%20to%20check%20a%20date.">WhatsApp us</a>
+          <a class="btn btn-ghost" href="https://wa.me/27820000000?text=Hi%20Grampas%20Garage%2C%20I%27d%20like%20to%20check%20a%20date.">WhatsApp us</a>
           <a class="btn btn-ghost" href="mailto:bookings@example.com">Email us</a>
         </div>
       </div>
@@ -117,10 +133,32 @@
   </main>
 
   <footer class="site-footer">
-    <div class="wrap">
-      <p>&copy; 2026 Grampa’s Garage. Classic British car hire for weddings and matric dances.</p>
-      <!-- TODO: replace placeholder phone number and email -->
-      <p><a href="tel:+27820000000">082 000 0000</a> · <a href="mailto:bookings@example.com">bookings@example.com</a></p>
+    <div class="wrap footer-grid">
+      <div>
+        <img class="badge" src="images/logo.jpg" alt="Grampas Garage logo" width="112" height="112">
+        <p>Chauffeur-driven classic British cars for weddings and matric dances.</p>
+      </div>
+      <nav aria-label="Footer">
+        <h2 class="footer-title">Explore</h2>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="cars.html">Our Cars</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2 class="footer-title">Book</h2>
+        <!-- TODO: replace placeholder phone number and email -->
+        <ul>
+          <li><a href="tel:+27820000000">082 000 0000</a></li>
+          <li><a href="https://wa.me/27820000000">WhatsApp</a></li>
+          <li><a href="mailto:bookings@example.com">bookings@example.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap footer-base">
+      <p>&copy; 2026 Grampas Garage</p>
     </div>
   </footer>
 </body>

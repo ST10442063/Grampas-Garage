@@ -3,15 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Contact | Grampa’s Garage</title>
-  <meta name="description" content="Book a classic British car for your wedding or matric dance. Call, WhatsApp or email Grampa’s Garage.">
+  <title>Contact | Grampas Garage</title>
+  <meta name="description" content="Book a classic British car for your wedding or matric dance. Call, WhatsApp or email Grampas Garage.">
+  <link rel="icon" href="images/logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
   <!-- shortcut: header/footer copied per page; move to a static site generator if pages grow past ~6 -->
   <header class="site-header">
     <div class="wrap">
-      <a class="logo" href="index.html">Grampa’s <span>Garage</span></a>
+      <a class="logo" href="index.html"><img class="badge" src="images/logo.jpg" alt="" width="56" height="56"> <span>Grampas Garage <small>Classic car hire</small></span></a>
       <nav class="site-nav" aria-label="Main">
         <ul>
           <li><a href="index.html">Home</a></li>
@@ -26,19 +30,20 @@
   <main>
     <section class="page-title">
       <div class="wrap">
+        <p class="eyebrow">Bookings</p>
         <h1>Contact us</h1>
         <p>The quickest way to book is a call or a WhatsApp. Tell us your date, times and pick-up address.</p>
       </div>
     </section>
 
     <section class="section">
-      <div class="wrap grid">
+      <div class="wrap grid contact">
         <div>
           <h2>Get in touch</h2>
           <!-- TODO: replace placeholder phone number, email, area and hours -->
           <div class="btn-row">
             <a class="btn" href="tel:+27820000000">Call us</a>
-            <a class="btn btn-ghost" href="https://wa.me/27820000000?text=Hi%20Grampa%27s%20Garage%2C%20I%27d%20like%20to%20check%20a%20date.">WhatsApp us</a>
+            <a class="btn btn-ghost" href="https://wa.me/27820000000?text=Hi%20Grampas%20Garage%2C%20I%27d%20like%20to%20check%20a%20date.">WhatsApp us</a>
             <a class="btn btn-ghost" href="mailto:bookings@example.com">Email us</a>
           </div>
           <dl class="details">
@@ -55,17 +60,39 @@
         <div>
           <h2>Find us</h2>
           <!-- TODO: put your address in place of Johannesburg in the src below (spaces become +) -->
-          <iframe class="map" title="Map showing where Grampa’s Garage is" src="https://www.google.com/maps?q=Johannesburg,+South+Africa&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <iframe class="map" title="Map showing where Grampas Garage is" src="https://www.google.com/maps?q=Johannesburg,+South+Africa&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="wrap">
-      <p>&copy; 2026 Grampa’s Garage. Classic British car hire for weddings and matric dances.</p>
-      <!-- TODO: replace placeholder phone number and email -->
-      <p><a href="tel:+27820000000">082 000 0000</a> · <a href="mailto:bookings@example.com">bookings@example.com</a></p>
+    <div class="wrap footer-grid">
+      <div>
+        <img class="badge" src="images/logo.jpg" alt="Grampas Garage logo" width="112" height="112">
+        <p>Chauffeur-driven classic British cars for weddings and matric dances.</p>
+      </div>
+      <nav aria-label="Footer">
+        <h2 class="footer-title">Explore</h2>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="cars.html">Our Cars</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2 class="footer-title">Book</h2>
+        <!-- TODO: replace placeholder phone number and email -->
+        <ul>
+          <li><a href="tel:+27820000000">082 000 0000</a></li>
+          <li><a href="https://wa.me/27820000000">WhatsApp</a></li>
+          <li><a href="mailto:bookings@example.com">bookings@example.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap footer-base">
+      <p>&copy; 2026 Grampas Garage</p>
     </div>
   </footer>
 </body>

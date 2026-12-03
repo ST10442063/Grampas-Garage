@@ -1,6 +1,6 @@
-# Grampa's Garage
+# Grampas Garage
 
-Website for Grampa's Garage: chauffeur-driven classic British cars hired by the hour for weddings and matric dances.
+Website for Grampas Garage: chauffeur-driven classic British cars hired by the hour for weddings and matric dances.
 
 It is plain HTML and CSS with no build step. Open any `.html` file in a browser to see it.
 
@@ -10,8 +10,9 @@ It is plain HTML and CSS with no build step. Open any `.html` file in a browser 
 | `cars.html` | Our Cars |
 | `about.html` | About |
 | `contact.html` | Contact |
-| `css/styles.css` | Colours, fonts and layout for every page |
-| `images/` | Photos (`placeholder.svg` shows until real photos are added) |
+| `css/styles.css` | Colours, fonts and layout for every page. The top holds the design tokens in three layers: base values, roles, components |
+| `styleguide.html` | Style guide: every colour, size and building block on one page (not linked from the site, hidden from search engines) |
+| `images/` | `logo.jpg` (header, footer, browser tab), `singer-le-mans.jpg` (home page hero and first car), `placeholder.svg` (shows until a car has a photo) |
 
 ## Before going live: replace the placeholders
 
@@ -27,7 +28,7 @@ Use find-and-replace across all files for the contact details:
 
 Other placeholders:
 - **Cars** (`cars.html`, plus the three on `index.html`): the name, colour, seats, minimum hours (`__`) and hourly rate (`R____`).
-- **Photos**: put each photo in `images/` (e.g. `images/rolls-royce.jpg`). In that car's `<img>`, change `src="images/placeholder.svg"` to the new file and check the `alt` text describes the photo. Landscape photos at about 1200×900 work best.
+- **Photos**: put each photo in `images/` (e.g. `images/jaguar.jpg`). In that car's `<img>`, change `src="images/placeholder.svg"` to the new file and check the `alt` text describes the photo. Landscape photos at about 1200×900 work best.
 - **About** (`about.html`): the story in `[square brackets]` and the "Included with every hire" list.
 - **Contact** (`contact.html`): the area you cover, your hours, and the address in the map link.
 
