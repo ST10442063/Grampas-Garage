@@ -1,1 +1,50 @@
-# Grampas-Garage
+# Grampa's Garage
+
+Website for Grampa's Garage: chauffeur-driven classic British cars hired by the hour for weddings and matric dances.
+
+It is plain HTML and CSS with no build step. Open any `.html` file in a browser to see it.
+
+| File | Page |
+|---|---|
+| `index.html` | Home |
+| `cars.html` | Our Cars |
+| `about.html` | About |
+| `contact.html` | Contact |
+| `css/styles.css` | Colours, fonts and layout for every page |
+| `images/` | Photos (`placeholder.svg` shows until real photos are added) |
+
+## Before going live: replace the placeholders
+
+Every spot that still needs real details has a `<!-- TODO: ... -->` comment. Search all files for `TODO` and work through them.
+
+Use find-and-replace across all files for the contact details:
+
+| Placeholder | Replace with |
+|---|---|
+| `27820000000` | Your number in international form, without `+` or the leading 0 (e.g. `27831234567`) |
+| `082 000 0000` | Your number as people read it (e.g. `083 123 4567`) |
+| `bookings@example.com` | Your email address |
+
+Other placeholders:
+- **Cars** (`cars.html`, plus the three on `index.html`): the name, colour, seats, minimum hours (`__`) and hourly rate (`R____`).
+- **Photos**: put each photo in `images/` (e.g. `images/rolls-royce.jpg`). In that car's `<img>`, change `src="images/placeholder.svg"` to the new file and check the `alt` text describes the photo. Landscape photos at about 1200×900 work best.
+- **About** (`about.html`): the story in `[square brackets]` and the "Included with every hire" list.
+- **Contact** (`contact.html`): the area you cover, your hours, and the address in the map link.
+
+To add a car, copy one whole `<article class="card">...</article>` block in `cars.html` and edit it.
+
+## Publishing on GitHub Pages
+
+1. Push the files to the `main` branch on GitHub.
+2. On GitHub, open the repo's **Settings → Pages**. Under "Build and deployment", choose **Deploy from a branch**, then **`main`** and **`/ (root)`**, and click **Save**.
+3. After a minute or two the site is live at `https://st10442063.github.io/Grampas-Garage/`.
+
+On a free GitHub plan the repository has to be **public** for Pages to work. You can add your own domain (e.g. `grampasgarage.co.za`) later under **Settings → Pages → Custom domain**.
+
+## Previewing locally
+
+```
+python -m http.server 8000
+```
+
+Then open http://localhost:8000.
