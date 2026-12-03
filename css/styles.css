@@ -6,7 +6,7 @@
 /* ============ 1. PRIMITIVES ============ */
 :root {
   /* colours matched to the logo badge */
-  --color-green-900: #152a1e;
+  --color-green-900: #152a1e; /* also the theme-color meta tag in each page's <head> */
   --color-green-800: #1f3d2b;
   --color-brass-500: #b08d57;
   --color-brass-400: #c9a66b;
@@ -51,6 +51,7 @@
   --radius-sm: 2px;
   --radius-full: 50%;
   --duration-fast: 0.15s;
+  --duration-press: 0.1s;
 }
 
 /* ============ 2. SEMANTIC ============ */
@@ -132,6 +133,13 @@
 
 /* ============ BASE ============ */
 *, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-tap-highlight-color: transparent; /* no grey flash on tap; controls have their own :active below */
+  -webkit-text-size-adjust: 100%;           /* no font inflation in landscape */
+}
+a, button { touch-action: manipulation; } /* taps fire at once, without the double-tap-zoom wait */
+a:not(.btn):active { opacity: 0.7; }
 
 body {
   margin: 0;
@@ -231,7 +239,7 @@ a { color: var(--color-link); text-underline-offset: 0.2em; }
   text-decoration: none;
   border-bottom: 1px solid transparent;
 }
-.site-nav a:hover, .site-nav a[aria-current="page"] { color: var(--color-inverse-accent); border-bottom-color: var(--color-inverse-accent); }
+.site-nav a[aria-current="page"] { color: var(--color-inverse-accent); border-bottom-color: var(--color-inverse-accent); }
 
 /* ============ BUTTONS ============ */
 .btn {
@@ -249,11 +257,22 @@ a { color: var(--color-link); text-underline-offset: 0.2em; }
   letter-spacing: var(--tracking-wide);
   text-transform: uppercase;
   text-decoration: none;
-  transition: background-color var(--duration-fast), border-color var(--duration-fast);
+  user-select: none;         /* a long press shouldn't select the label */
+  -webkit-user-select: none;
+  transition: background-color var(--duration-fast), border-color var(--duration-fast), transform var(--duration-press) ease-out;
 }
-.btn:hover { background: var(--button-bg-hover); border-color: var(--button-bg-hover); }
 .btn-ghost { background: transparent; border-color: currentColor; color: inherit; }
-.btn-ghost:hover { background: var(--button-ghost-bg-hover); border-color: currentColor; }
+/* press feedback the moment a finger lands, on touch and mouse alike */
+.btn:active { background: var(--button-bg-hover); border-color: var(--button-bg-hover); transform: scale(0.97); }
+.btn-ghost:active { background: var(--button-ghost-bg-hover); border-color: currentColor; }
+@media (prefers-reduced-motion: reduce) { .btn:active { transform: none; } }
+
+/* hover only with a real mouse; on touch, :hover sticks after a tap */
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { background: var(--button-bg-hover); border-color: var(--button-bg-hover); }
+  .btn-ghost:hover { background: var(--button-ghost-bg-hover); border-color: currentColor; }
+  .site-nav a:hover { color: var(--color-inverse-accent); border-bottom-color: var(--color-inverse-accent); }
+}
 .btn-row { display: flex; flex-wrap: wrap; gap: var(--space-3); }
 
 /* ============ HERO AND PAGE TITLES ============ */
