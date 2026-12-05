@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
+  <a class="btn skip-link" href="#main">Skip to content</a>
   <!-- shortcut: header/footer copied per page; move to a static site generator if pages grow past ~6 -->
   <header class="site-header">
     <div class="wrap">
@@ -20,7 +21,8 @@
       <nav class="site-nav" aria-label="Main">
         <ul>
           <li><a href="index.html" aria-current="page">Home</a></li>
-          <li><a href="cars.html">Our Cars</a></li>
+          <li><a href="cars.html">Cars</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
           <li><a href="about.html">About</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
@@ -28,7 +30,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main">
     <section class="hero">
       <div class="wrap">
         <p class="eyebrow">Weddings · Matric dances</p>
@@ -36,7 +38,7 @@
         <p>Arrive in a chauffeur-driven British classic, hired by the hour and polished to a shine.</p>
         <div class="btn-row">
           <a class="btn" href="cars.html">See our cars</a>
-          <a class="btn btn-ghost" href="https://wa.me/27820000000?text=Hi%20Grampas%20Garage%2C%20I%27d%20like%20to%20check%20a%20date%3A%20">WhatsApp to check your date</a>
+          <a class="btn btn-ghost" href="https://wa.me/27820000000?text=Hi%20Grampas%20Garage%2C%20I%27d%20like%20to%20check%20a%20date.%0ADate%3A%20%0AWedding%20or%20matric%20dance%3A%20%0APick-up%20and%20finish%20times%3A%20%0APick-up%20address%3A%20">WhatsApp to check your date</a>
         </div>
       </div>
     </section>
@@ -66,21 +68,42 @@
       <div class="wrap">
         <div class="section-head">
           <p class="eyebrow">The collection</p>
-          <h2>Some of our cars</h2>
+          <h2>Meet the cars</h2>
         </div>
-        <!-- TODO: add a card here (copied from cars.html) for each car once it has a real photo; with three or more, change "grid grid-1" to "grid grid-3" -->
-        <div class="grid grid-1">
-          <a class="card" href="cars.html#singer-9-le-mans">
-            <div class="card-photo">
-              <img src="images/singer-le-mans-tall.jpg" alt="" width="899" height="1600" loading="lazy" style="object-position: 50% 68%">
-              <h3><span>1934</span> Singer 9 Le Mans</h3>
-            </div>
-            <div class="card-body">
-              <p class="price">R____ <small>/ hour</small></p>
-            </div>
-          </a>
+        <!-- TODO: keep this list in step with the cars on cars.html; when a car gets a photo, see the note there -->
+        <div class="showcase">
+          <div class="grid">
+            <a class="card" href="cars.html#singer-9-le-mans">
+              <div class="card-photo">
+                <img src="images/singer-le-mans.jpg" alt="" width="1600" height="900" loading="lazy">
+              </div>
+              <div class="card-body">
+                <h3><span>1934</span> Singer 9 Le Mans</h3>
+                <p class="price">R____ <small>/ hour</small></p>
+              </div>
+            </a>
+            <a class="card" href="cars.html#austin-seven">
+              <div class="card-photo">
+                <img src="images/austin-seven.jpg" alt="" width="1600" height="1067" loading="lazy">
+              </div>
+              <div class="card-body">
+                <h3><span>19__</span> Austin Seven</h3>
+                <p class="price">R____ <small>/ hour</small></p>
+              </div>
+            </a>
+          </div>
+          <div class="showcase-more">
+            <h3>Also in the garage</h3>
+            <ul class="car-list">
+              <li><a href="cars.html#bentley-s2"><span>1959</span> Bentley S2</a></li>
+              <li><a href="cars.html#jaguar-mark-2"><span>1965</span> Jaguar Mark 2</a></li>
+              <li><a href="cars.html#daimler-ds420"><span>1975</span> Daimler DS420 Limousine</a></li>
+              <li><a href="cars.html#rover-p5"><span>1966</span> Rover P5 Coupé</a></li>
+              <li><a href="cars.html#mini-cooper"><span>1968</span> Mini Cooper</a></li>
+            </ul>
+            <p><a class="btn" href="cars.html">See all seven cars</a></p>
+          </div>
         </div>
-        <p class="section-foot"><a class="btn" href="cars.html">See all six cars</a></p>
       </div>
     </section>
 
@@ -113,8 +136,8 @@
         <p>Weekends book up fast in wedding and matric dance season. Get in touch to check.</p>
         <!-- TODO: replace placeholder phone number and email -->
         <div class="btn-row">
-          <a class="btn" href="tel:+27820000000">Call 082 000 0000</a>
-          <a class="btn btn-ghost" href="https://wa.me/27820000000?text=Hi%20Grampas%20Garage%2C%20I%27d%20like%20to%20check%20a%20date%3A%20">WhatsApp us</a>
+          <a class="btn" href="https://wa.me/27820000000?text=Hi%20Grampas%20Garage%2C%20I%27d%20like%20to%20check%20a%20date.%0ADate%3A%20%0AWedding%20or%20matric%20dance%3A%20%0APick-up%20and%20finish%20times%3A%20%0APick-up%20address%3A%20">WhatsApp us</a>
+          <a class="btn btn-ghost" href="tel:+27820000000">Call 082 000 0000</a>
           <a class="btn btn-ghost" href="mailto:bookings@example.com">Email us</a>
         </div>
       </div>
@@ -131,7 +154,8 @@
         <h2 class="footer-title">Explore</h2>
         <ul>
           <li><a href="index.html">Home</a></li>
-          <li><a href="cars.html">Our Cars</a></li>
+          <li><a href="cars.html">Cars</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
           <li><a href="about.html">About</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
@@ -141,7 +165,7 @@
         <!-- TODO: replace placeholder phone number and email -->
         <ul>
           <li><a href="tel:+27820000000">082 000 0000</a></li>
-          <li><a href="https://wa.me/27820000000">WhatsApp</a></li>
+          <li><a href="https://wa.me/27820000000?text=Hi%20Grampas%20Garage%2C%20I%27d%20like%20to%20check%20a%20date.%0ADate%3A%20%0AWedding%20or%20matric%20dance%3A%20%0APick-up%20and%20finish%20times%3A%20%0APick-up%20address%3A%20">WhatsApp</a></li>
           <li><a href="mailto:bookings@example.com">bookings@example.com</a></li>
         </ul>
       </div>
@@ -150,6 +174,6 @@
       <p>&copy; 2026 Grampas Garage</p>
     </div>
   </footer>
-  <a class="btn whatsapp-bar" href="https://wa.me/27820000000?text=Hi%20Grampas%20Garage%2C%20I%27d%20like%20to%20check%20a%20date%3A%20">WhatsApp to check your date</a>
+  <a class="btn whatsapp-bar" href="https://wa.me/27820000000?text=Hi%20Grampas%20Garage%2C%20I%27d%20like%20to%20check%20a%20date.%0ADate%3A%20%0AWedding%20or%20matric%20dance%3A%20%0APick-up%20and%20finish%20times%3A%20%0APick-up%20address%3A%20">WhatsApp to check your date</a>
 </body>
 </html>

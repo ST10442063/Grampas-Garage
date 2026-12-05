@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
+  <a class="btn skip-link" href="#main">Skip to content</a>
   <!-- shortcut: header/footer copied per page; move to a static site generator if pages grow past ~6 -->
   <header class="site-header">
     <div class="wrap">
@@ -20,7 +21,8 @@
       <nav class="site-nav" aria-label="Main">
         <ul>
           <li><a href="index.html">Home</a></li>
-          <li><a href="cars.html" aria-current="page">Our Cars</a></li>
+          <li><a href="cars.html" aria-current="page">Cars</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
           <li><a href="about.html">About</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
@@ -28,7 +30,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main">
     <section class="page-title">
       <div class="wrap">
         <p class="eyebrow">The collection</p>
@@ -39,117 +41,122 @@
 
     <section class="section">
       <div class="wrap">
-        <!-- TODO: for each car, replace the photo (images/your-photo.jpg; an upright photo fills the frame best, and style="object-position: 50% 68%" moves the crop) and give it alt text that describes it, name, details, hourly rate and minimum hours.
-             The WhatsApp link's text= part is the message it starts; keep the car name in it in step with the heading. -->
-        <div class="grid grid-3">
-          <article class="card" id="singer-9-le-mans">
-            <div class="card-photo">
-              <img src="images/singer-le-mans-tall.jpg" alt="Green 1934 Singer 9 Le Mans open tourer with black wings and chrome headlamps, parked on a tree-lined street" width="899" height="1600" loading="lazy" style="object-position: 50% 68%">
-              <h3><span>1934</span> Singer 9 Le Mans</h3>
-            </div>
-            <div class="card-body">
-              <ul class="specs">
-                <li>Colour: British racing green with black wings</li>
-                <li>Open-top tourer</li>
-                <li>Seats __ passengers</li>
-                <li>Minimum __ hours</li>
-              </ul>
-              <div class="card-action">
-                <p class="price">R____ <small>/ hour</small></p>
-                <a class="btn" href="https://wa.me/27820000000?text=Hi%20Grampas%20Garage%2C%20I%27d%20like%20to%20book%20the%201934%20Singer%209%20Le%20Mans.%20My%20date%20is%20">Enquire<span class="sr-only"> about the 1934 Singer 9 Le Mans</span></a>
+        <!-- TODO: for each car, fill in the details, hourly rate and minimum hours. The WhatsApp link's text= part is the message it starts; keep the car name in it in step with the heading.
+             Cars with a photo get a card; the rest are listed under the cards until they have photos. When a car gets a photo, copy a card for it
+             (images/your-photo.jpg; a wide photo, about 1600×1067, fills the frame best, style="object-position: 50% 80%" moves the crop, and write alt text that describes it) and take it out of the list.
+             TODO: confirm the Austin Seven's make, model and year (guessed from the photo's file name), here and on index.html -->
+        <div class="showcase">
+          <div class="grid">
+            <article class="card" id="singer-9-le-mans">
+              <div class="card-photo">
+                <img src="images/singer-le-mans.jpg" alt="Green 1934 Singer 9 Le Mans open tourer with black wings and chrome headlamps, parked on a tree-lined street" width="1600" height="900" loading="lazy">
               </div>
-            </div>
-          </article>
+              <div class="card-body">
+                <h3><span>1934</span> Singer 9 Le Mans</h3>
+                <ul class="specs">
+                  <li>Colour: British racing green with black wings</li>
+                  <li>Open-top tourer</li>
+                  <li>Seats __ passengers</li>
+                  <li>Minimum __ hours</li>
+                </ul>
+                <div class="card-action">
+                  <p class="price">R____ <small>/ hour</small></p>
+                  <a class="btn" href="https://wa.me/27820000000?text=Hi%20Grampas%20Garage%2C%20I%27d%20like%20to%20book%20the%201934%20Singer%209%20Le%20Mans.%0ADate%3A%20%0AWedding%20or%20matric%20dance%3A%20%0APick-up%20and%20finish%20times%3A%20%0APick-up%20address%3A%20">Enquire<span class="sr-only"> about the 1934 Singer 9 Le Mans</span></a>
+                </div>
+              </div>
+            </article>
 
-          <article class="card" id="bentley-s2">
-            <div class="card-photo">
-              <img src="images/placeholder.svg" alt="" width="800" height="1000" loading="lazy">
-              <h3><span>1959</span> Bentley S2</h3>
-            </div>
-            <div class="card-body">
-              <ul class="specs">
-                <li>Colour: Black</li>
-                <li>Seats 4 passengers</li>
-                <li>Minimum __ hours</li>
-              </ul>
-              <div class="card-action">
-                <p class="price">R____ <small>/ hour</small></p>
-                <a class="btn" href="https://wa.me/27820000000?text=Hi%20Grampas%20Garage%2C%20I%27d%20like%20to%20book%20the%201959%20Bentley%20S2.%20My%20date%20is%20">Enquire<span class="sr-only"> about the 1959 Bentley S2</span></a>
+            <article class="card" id="austin-seven">
+              <div class="card-photo">
+                <img src="images/austin-seven.jpg" alt="White Austin Seven open two-seater with black wings and black wire wheels, parked on a brick driveway" width="1600" height="1067" loading="lazy">
               </div>
-            </div>
-          </article>
+              <div class="card-body">
+                <h3><span>19__</span> Austin Seven</h3>
+                <ul class="specs">
+                  <li>Colour: White with black wings</li>
+                  <li>Open-top two-seater</li>
+                  <li>Seats __ passengers</li>
+                  <li>Minimum __ hours</li>
+                </ul>
+                <div class="card-action">
+                  <p class="price">R____ <small>/ hour</small></p>
+                  <a class="btn" href="https://wa.me/27820000000?text=Hi%20Grampas%20Garage%2C%20I%27d%20like%20to%20book%20the%20Austin%20Seven.%0ADate%3A%20%0AWedding%20or%20matric%20dance%3A%20%0APick-up%20and%20finish%20times%3A%20%0APick-up%20address%3A%20">Enquire<span class="sr-only"> about the Austin Seven</span></a>
+                </div>
+              </div>
+            </article>
+          </div>
 
-          <article class="card" id="jaguar-mark-2">
-            <div class="card-photo">
-              <img src="images/placeholder.svg" alt="" width="800" height="1000" loading="lazy">
-              <h3><span>1965</span> Jaguar Mark 2</h3>
-            </div>
-            <div class="card-body">
-              <ul class="specs">
-                <li>Colour: British racing green</li>
-                <li>Seats 3 passengers</li>
-                <li>Minimum __ hours</li>
-              </ul>
-              <div class="card-action">
-                <p class="price">R____ <small>/ hour</small></p>
-                <a class="btn" href="https://wa.me/27820000000?text=Hi%20Grampas%20Garage%2C%20I%27d%20like%20to%20book%20the%201965%20Jaguar%20Mark%202.%20My%20date%20is%20">Enquire<span class="sr-only"> about the 1965 Jaguar Mark 2</span></a>
-              </div>
-            </div>
-          </article>
+          <div class="showcase-more">
+            <h2>More of our cars</h2>
+            <p>Photos coming soon.</p>
+            <div class="car-list">
+              <article id="bentley-s2">
+                <h3><span>1959</span> Bentley S2</h3>
+                <ul class="specs">
+                  <li>Colour: Black</li>
+                  <li>Seats 4 passengers</li>
+                  <li>Minimum __ hours</li>
+                </ul>
+                <div class="card-action">
+                  <p class="price">R____ <small>/ hour</small></p>
+                  <a class="btn" href="https://wa.me/27820000000?text=Hi%20Grampas%20Garage%2C%20I%27d%20like%20to%20book%20the%201959%20Bentley%20S2.%0ADate%3A%20%0AWedding%20or%20matric%20dance%3A%20%0APick-up%20and%20finish%20times%3A%20%0APick-up%20address%3A%20">Enquire<span class="sr-only"> about the 1959 Bentley S2</span></a>
+                </div>
+              </article>
 
-          <article class="card" id="daimler-ds420">
-            <div class="card-photo">
-              <img src="images/placeholder.svg" alt="" width="800" height="1000" loading="lazy">
-              <h3><span>1975</span> Daimler DS420 Limousine</h3>
-            </div>
-            <div class="card-body">
-              <ul class="specs">
-                <li>Colour: Black</li>
-                <li>Seats 6 passengers</li>
-                <li>Minimum __ hours</li>
-              </ul>
-              <div class="card-action">
-                <p class="price">R____ <small>/ hour</small></p>
-                <a class="btn" href="https://wa.me/27820000000?text=Hi%20Grampas%20Garage%2C%20I%27d%20like%20to%20book%20the%201975%20Daimler%20DS420%20Limousine.%20My%20date%20is%20">Enquire<span class="sr-only"> about the 1975 Daimler DS420 Limousine</span></a>
-              </div>
-            </div>
-          </article>
+              <article id="jaguar-mark-2">
+                <h3><span>1965</span> Jaguar Mark 2</h3>
+                <ul class="specs">
+                  <li>Colour: British racing green</li>
+                  <li>Seats 3 passengers</li>
+                  <li>Minimum __ hours</li>
+                </ul>
+                <div class="card-action">
+                  <p class="price">R____ <small>/ hour</small></p>
+                  <a class="btn" href="https://wa.me/27820000000?text=Hi%20Grampas%20Garage%2C%20I%27d%20like%20to%20book%20the%201965%20Jaguar%20Mark%202.%0ADate%3A%20%0AWedding%20or%20matric%20dance%3A%20%0APick-up%20and%20finish%20times%3A%20%0APick-up%20address%3A%20">Enquire<span class="sr-only"> about the 1965 Jaguar Mark 2</span></a>
+                </div>
+              </article>
 
-          <article class="card" id="rover-p5">
-            <div class="card-photo">
-              <img src="images/placeholder.svg" alt="" width="800" height="1000" loading="lazy">
-              <h3><span>1966</span> Rover P5 Coupé</h3>
-            </div>
-            <div class="card-body">
-              <ul class="specs">
-                <li>Colour: Burgundy</li>
-                <li>Seats 3 passengers</li>
-                <li>Minimum __ hours</li>
-              </ul>
-              <div class="card-action">
-                <p class="price">R____ <small>/ hour</small></p>
-                <a class="btn" href="https://wa.me/27820000000?text=Hi%20Grampas%20Garage%2C%20I%27d%20like%20to%20book%20the%201966%20Rover%20P5%20Coup%C3%A9.%20My%20date%20is%20">Enquire<span class="sr-only"> about the 1966 Rover P5 Coupé</span></a>
-              </div>
-            </div>
-          </article>
+              <article id="daimler-ds420">
+                <h3><span>1975</span> Daimler DS420 Limousine</h3>
+                <ul class="specs">
+                  <li>Colour: Black</li>
+                  <li>Seats 6 passengers</li>
+                  <li>Minimum __ hours</li>
+                </ul>
+                <div class="card-action">
+                  <p class="price">R____ <small>/ hour</small></p>
+                  <a class="btn" href="https://wa.me/27820000000?text=Hi%20Grampas%20Garage%2C%20I%27d%20like%20to%20book%20the%201975%20Daimler%20DS420%20Limousine.%0ADate%3A%20%0AWedding%20or%20matric%20dance%3A%20%0APick-up%20and%20finish%20times%3A%20%0APick-up%20address%3A%20">Enquire<span class="sr-only"> about the 1975 Daimler DS420 Limousine</span></a>
+                </div>
+              </article>
 
-          <article class="card" id="mini-cooper">
-            <div class="card-photo">
-              <img src="images/placeholder.svg" alt="" width="800" height="1000" loading="lazy">
-              <h3><span>1968</span> Mini Cooper</h3>
+              <article id="rover-p5">
+                <h3><span>1966</span> Rover P5 Coupé</h3>
+                <ul class="specs">
+                  <li>Colour: Burgundy</li>
+                  <li>Seats 3 passengers</li>
+                  <li>Minimum __ hours</li>
+                </ul>
+                <div class="card-action">
+                  <p class="price">R____ <small>/ hour</small></p>
+                  <a class="btn" href="https://wa.me/27820000000?text=Hi%20Grampas%20Garage%2C%20I%27d%20like%20to%20book%20the%201966%20Rover%20P5%20Coup%C3%A9.%0ADate%3A%20%0AWedding%20or%20matric%20dance%3A%20%0APick-up%20and%20finish%20times%3A%20%0APick-up%20address%3A%20">Enquire<span class="sr-only"> about the 1966 Rover P5 Coupé</span></a>
+                </div>
+              </article>
+
+              <article id="mini-cooper">
+                <h3><span>1968</span> Mini Cooper</h3>
+                <ul class="specs">
+                  <li>Colour: Old English White</li>
+                  <li>Seats 2 passengers</li>
+                  <li>Minimum __ hours</li>
+                </ul>
+                <div class="card-action">
+                  <p class="price">R____ <small>/ hour</small></p>
+                  <a class="btn" href="https://wa.me/27820000000?text=Hi%20Grampas%20Garage%2C%20I%27d%20like%20to%20book%20the%201968%20Mini%20Cooper.%0ADate%3A%20%0AWedding%20or%20matric%20dance%3A%20%0APick-up%20and%20finish%20times%3A%20%0APick-up%20address%3A%20">Enquire<span class="sr-only"> about the 1968 Mini Cooper</span></a>
+                </div>
+              </article>
             </div>
-            <div class="card-body">
-              <ul class="specs">
-                <li>Colour: Old English White</li>
-                <li>Seats 2 passengers</li>
-                <li>Minimum __ hours</li>
-              </ul>
-              <div class="card-action">
-                <p class="price">R____ <small>/ hour</small></p>
-                <a class="btn" href="https://wa.me/27820000000?text=Hi%20Grampas%20Garage%2C%20I%27d%20like%20to%20book%20the%201968%20Mini%20Cooper.%20My%20date%20is%20">Enquire<span class="sr-only"> about the 1968 Mini Cooper</span></a>
-              </div>
-            </div>
-          </article>
+          </div>
+
         </div>
       </div>
     </section>
@@ -160,8 +167,8 @@
         <p>Tell us about your day and we’ll suggest the right one.</p>
         <!-- TODO: replace placeholder phone number and email -->
         <div class="btn-row">
-          <a class="btn" href="tel:+27820000000">Call 082 000 0000</a>
-          <a class="btn btn-ghost" href="https://wa.me/27820000000?text=Hi%20Grampas%20Garage%2C%20which%20car%20would%20suit%20my%20day%3F">WhatsApp us</a>
+          <a class="btn" href="https://wa.me/27820000000?text=Hi%20Grampas%20Garage%2C%20which%20car%20would%20suit%20my%20day%3F%0ADate%3A%20%0AWedding%20or%20matric%20dance%3A%20%0APassengers%3A%20%0APick-up%20and%20finish%20times%3A%20%0APick-up%20address%3A%20">WhatsApp us</a>
+          <a class="btn btn-ghost" href="tel:+27820000000">Call 082 000 0000</a>
           <a class="btn btn-ghost" href="mailto:bookings@example.com">Email us</a>
         </div>
       </div>
@@ -178,7 +185,8 @@
         <h2 class="footer-title">Explore</h2>
         <ul>
           <li><a href="index.html">Home</a></li>
-          <li><a href="cars.html">Our Cars</a></li>
+          <li><a href="cars.html">Cars</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
           <li><a href="about.html">About</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
@@ -188,7 +196,7 @@
         <!-- TODO: replace placeholder phone number and email -->
         <ul>
           <li><a href="tel:+27820000000">082 000 0000</a></li>
-          <li><a href="https://wa.me/27820000000">WhatsApp</a></li>
+          <li><a href="https://wa.me/27820000000?text=Hi%20Grampas%20Garage%2C%20I%27d%20like%20to%20check%20a%20date.%0ADate%3A%20%0AWedding%20or%20matric%20dance%3A%20%0APick-up%20and%20finish%20times%3A%20%0APick-up%20address%3A%20">WhatsApp</a></li>
           <li><a href="mailto:bookings@example.com">bookings@example.com</a></li>
         </ul>
       </div>
@@ -197,6 +205,6 @@
       <p>&copy; 2026 Grampas Garage</p>
     </div>
   </footer>
-  <a class="btn whatsapp-bar" href="https://wa.me/27820000000?text=Hi%20Grampas%20Garage%2C%20I%27d%20like%20to%20check%20a%20date%3A%20">WhatsApp to check your date</a>
+  <a class="btn whatsapp-bar" href="https://wa.me/27820000000?text=Hi%20Grampas%20Garage%2C%20which%20car%20would%20suit%20my%20day%3F%0ADate%3A%20%0AWedding%20or%20matric%20dance%3A%20%0APassengers%3A%20%0APick-up%20and%20finish%20times%3A%20%0APick-up%20address%3A%20">WhatsApp to choose your car</a>
 </body>
 </html>

@@ -37,6 +37,7 @@
   </style>
 </head>
 <body>
+  <a class="btn skip-link" href="#main">Skip to content</a>
   <!-- shortcut: header/footer copied per page; move to a static site generator if pages grow past ~6 -->
   <header class="site-header">
     <div class="wrap">
@@ -44,7 +45,8 @@
       <nav class="site-nav" aria-label="Main">
         <ul>
           <li><a href="index.html">Home</a></li>
-          <li><a href="cars.html">Our Cars</a></li>
+          <li><a href="cars.html">Cars</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
           <li><a href="about.html">About</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
@@ -52,7 +54,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main">
     <section class="page-title">
       <div class="wrap">
         <p class="eyebrow">Design system</p>
@@ -175,10 +177,10 @@
           <div class="grid">
             <article class="card">
               <div class="card-photo">
-                <img src="images/singer-le-mans-tall.jpg" alt="Green 1934 Singer 9 Le Mans open tourer" width="899" height="1600" loading="lazy" style="object-position: 50% 68%">
-                <h3><span>1934</span> Singer 9 Le Mans</h3>
+                <img src="images/singer-le-mans.jpg" alt="Green 1934 Singer 9 Le Mans open tourer" width="1600" height="900" loading="lazy">
               </div>
               <div class="card-body">
+                <h3><span>1934</span> Singer 9 Le Mans</h3>
                 <ul class="specs">
                   <li>Colour: British racing green with black wings</li>
                   <li>Open-top tourer</li>
@@ -201,6 +203,46 @@
               </li>
             </ol>
           </div>
+        </div>
+
+        <div class="sg-block">
+          <h2>Car list</h2>
+          <p>Cars without a photo sit in a list under the photo cards (<code>.showcase</code>). On Our Cars each row has the specs, price and Enquire; on Home each row links to that car.</p>
+          <div class="car-list">
+            <article>
+              <h3><span>1959</span> Bentley S2</h3>
+              <ul class="specs">
+                <li>Colour: Black</li>
+                <li>Seats 4 passengers</li>
+              </ul>
+              <div class="card-action">
+                <p class="price">R____ <small>/ hour</small></p>
+                <a class="btn" href="#buttons">Enquire<span class="sr-only"> about the 1959 Bentley S2</span></a>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="sg-block">
+          <h2>Gallery tile</h2>
+          <p>Photo tiles in a <code>ul.chroma-grid</code>. With a mouse the photo is grey until you point at it; a click opens it bigger (<code>.lightbox</code>, a modal dialog).</p>
+          <ul class="chroma-grid">
+            <li>
+              <button class="chroma-card" commandfor="sg-photo" command="show-modal">
+                <span class="chroma-media"><img src="images/austin-seven.jpg" alt="" width="1600" height="1067" loading="lazy"></span>
+                <span class="chroma-info"><span class="chroma-title">Wedding at [venue]</span><span class="chroma-subtitle">Austin Seven</span></span><span class="sr-only">, view larger</span>
+              </button>
+              <dialog class="lightbox" id="sg-photo" aria-labelledby="sg-photo-caption">
+                <button class="lightbox-dismiss" commandfor="sg-photo" command="close" tabindex="-1" aria-hidden="true"></button>
+                <img src="images/austin-seven.jpg" alt="White Austin Seven open two-seater on a brick driveway" width="1600" height="1067" loading="lazy">
+                <p id="sg-photo-caption">Wedding at [venue] · Austin Seven</p>
+                <div class="btn-row">
+                  <a class="btn" href="cars.html#austin-seven">See this car</a>
+                  <button class="btn btn-ghost" commandfor="sg-photo" command="close" autofocus>Close</button>
+                </div>
+              </dialog>
+            </li>
+          </ul>
         </div>
 
       </div>

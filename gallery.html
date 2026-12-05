@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#152a1e">
+  <title>Gallery | Grampas Garage</title>
+  <meta name="description" content="Photos of Grampas Garage classic British cars at weddings and matric dances.">
+  <link rel="icon" href="images/logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="btn skip-link" href="#main">Skip to content</a>
+  <!-- shortcut: header/footer copied per page; move to a static site generator if pages grow past ~6 -->
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="index.html"><img class="badge" src="images/logo.jpg" alt="" width="56" height="56"> <span>Grampas Garage <small>Classic car hire</small></span></a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="cars.html">Cars</a></li>
+          <li><a href="gallery.html" aria-current="page">Gallery</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-title">
+      <div class="wrap">
+        <h1>Gallery</h1>
+        <p>Our cars on the day, at weddings and matric dances. Tap a photo to see it bigger.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Weddings</h2>
+        </div>
+        <!-- TODO: these are stand-ins; replace them with real photos. For each photo: copy one whole <li>...</li>, give it a new id (the dialog's id, its three commandfor values, and the caption's id with aria-labelledby
+             must all match and be unique on the page), point both <img> tags at the photo in images/, write alt text that describes it on the second <img>, and set the title, car and car link.
+             Get permission from the couple, or from the learner's parents, before you post photos of people. -->
+        <ul class="chroma-grid">
+          <li>
+            <button class="chroma-card" commandfor="wedding-1" command="show-modal">
+              <span class="chroma-media"><img src="images/singer-le-mans.jpg" alt="" width="1600" height="900" loading="lazy"></span>
+              <span class="chroma-info"><span class="chroma-title">Wedding at [venue]</span><span class="chroma-subtitle">1934 Singer 9 Le Mans</span></span><span class="sr-only">, view larger</span>
+            </button>
+            <dialog class="lightbox" id="wedding-1" aria-labelledby="wedding-1-caption">
+              <button class="lightbox-dismiss" commandfor="wedding-1" command="close" tabindex="-1" aria-hidden="true"></button>
+              <img src="images/singer-le-mans.jpg" alt="Green 1934 Singer 9 Le Mans open tourer with black wings and chrome headlamps, parked on a tree-lined street" width="1600" height="900" loading="lazy">
+              <p id="wedding-1-caption">Wedding at [venue] · 1934 Singer 9 Le Mans</p>
+              <div class="btn-row">
+                <a class="btn" href="cars.html#singer-9-le-mans">See this car<span class="sr-only">: the 1934 Singer 9 Le Mans</span></a>
+                <button class="btn btn-ghost" commandfor="wedding-1" command="close" autofocus>Close</button>
+              </div>
+            </dialog>
+          </li>
+          <li>
+            <button class="chroma-card" commandfor="wedding-2" command="show-modal">
+              <span class="chroma-media"><img src="images/austin-seven.jpg" alt="" width="1600" height="1067" loading="lazy"></span>
+              <span class="chroma-info"><span class="chroma-title">Wedding at [venue]</span><span class="chroma-subtitle">Austin Seven</span></span><span class="sr-only">, view larger</span>
+            </button>
+            <dialog class="lightbox" id="wedding-2" aria-labelledby="wedding-2-caption">
+              <button class="lightbox-dismiss" commandfor="wedding-2" command="close" tabindex="-1" aria-hidden="true"></button>
+              <img src="images/austin-seven.jpg" alt="White Austin Seven open two-seater with black wings and black wire wheels, parked on a brick driveway" width="1600" height="1067" loading="lazy">
+              <p id="wedding-2-caption">Wedding at [venue] · Austin Seven</p>
+              <div class="btn-row">
+                <a class="btn" href="cars.html#austin-seven">See this car<span class="sr-only">: the Austin Seven</span></a>
+                <button class="btn btn-ghost" commandfor="wedding-2" command="close" autofocus>Close</button>
+              </div>
+            </dialog>
+          </li>
+          <li>
+            <button class="chroma-card" commandfor="wedding-3" command="show-modal">
+              <span class="chroma-media"><img src="images/singer-le-mans-tall.jpg" alt="" width="899" height="1600" loading="lazy" style="object-position: 50% 68%"></span>
+              <span class="chroma-info"><span class="chroma-title">Wedding at [venue]</span><span class="chroma-subtitle">1934 Singer 9 Le Mans</span></span><span class="sr-only">, view larger</span>
+            </button>
+            <dialog class="lightbox" id="wedding-3" aria-labelledby="wedding-3-caption">
+              <button class="lightbox-dismiss" commandfor="wedding-3" command="close" tabindex="-1" aria-hidden="true"></button>
+              <img src="images/singer-le-mans-tall.jpg" alt="The green 1934 Singer 9 Le Mans parked beneath tall trees" width="899" height="1600" loading="lazy">
+              <p id="wedding-3-caption">Wedding at [venue] · 1934 Singer 9 Le Mans</p>
+              <div class="btn-row">
+                <a class="btn" href="cars.html#singer-9-le-mans">See this car<span class="sr-only">: the 1934 Singer 9 Le Mans</span></a>
+                <button class="btn btn-ghost" commandfor="wedding-3" command="close" autofocus>Close</button>
+              </div>
+            </dialog>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Matric dances</h2>
+        </div>
+        <ul class="chroma-grid">
+          <li>
+            <button class="chroma-card" commandfor="matric-1" command="show-modal">
+              <span class="chroma-media"><img src="images/austin-seven.jpg" alt="" width="1600" height="1067" loading="lazy"></span>
+              <span class="chroma-info"><span class="chroma-title">[School] matric dance</span><span class="chroma-subtitle">Austin Seven</span></span><span class="sr-only">, view larger</span>
+            </button>
+            <dialog class="lightbox" id="matric-1" aria-labelledby="matric-1-caption">
+              <button class="lightbox-dismiss" commandfor="matric-1" command="close" tabindex="-1" aria-hidden="true"></button>
+              <img src="images/austin-seven.jpg" alt="White Austin Seven open two-seater with black wings and black wire wheels, parked on a brick driveway" width="1600" height="1067" loading="lazy">
+              <p id="matric-1-caption">[School] matric dance · Austin Seven</p>
+              <div class="btn-row">
+                <a class="btn" href="cars.html#austin-seven">See this car<span class="sr-only">: the Austin Seven</span></a>
+                <button class="btn btn-ghost" commandfor="matric-1" command="close" autofocus>Close</button>
+              </div>
+            </dialog>
+          </li>
+          <li>
+            <button class="chroma-card" commandfor="matric-2" command="show-modal">
+              <span class="chroma-media"><img src="images/singer-le-mans-tall.jpg" alt="" width="899" height="1600" loading="lazy" style="object-position: 50% 68%"></span>
+              <span class="chroma-info"><span class="chroma-title">[School] matric dance</span><span class="chroma-subtitle">1934 Singer 9 Le Mans</span></span><span class="sr-only">, view larger</span>
+            </button>
+            <dialog class="lightbox" id="matric-2" aria-labelledby="matric-2-caption">
+              <button class="lightbox-dismiss" commandfor="matric-2" command="close" tabindex="-1" aria-hidden="true"></button>
+              <img src="images/singer-le-mans-tall.jpg" alt="The green 1934 Singer 9 Le Mans parked beneath tall trees" width="899" height="1600" loading="lazy">
+              <p id="matric-2-caption">[School] matric dance · 1934 Singer 9 Le Mans</p>
+              <div class="btn-row">
+                <a class="btn" href="cars.html#singer-9-le-mans">See this car<span class="sr-only">: the 1934 Singer 9 Le Mans</span></a>
+                <button class="btn btn-ghost" commandfor="matric-2" command="close" autofocus>Close</button>
+              </div>
+            </dialog>
+          </li>
+          <li>
+            <button class="chroma-card" commandfor="matric-3" command="show-modal">
+              <span class="chroma-media"><img src="images/singer-le-mans.jpg" alt="" width="1600" height="900" loading="lazy"></span>
+              <span class="chroma-info"><span class="chroma-title">[School] matric dance</span><span class="chroma-subtitle">1934 Singer 9 Le Mans</span></span><span class="sr-only">, view larger</span>
+            </button>
+            <dialog class="lightbox" id="matric-3" aria-labelledby="matric-3-caption">
+              <button class="lightbox-dismiss" commandfor="matric-3" command="close" tabindex="-1" aria-hidden="true"></button>
+              <img src="images/singer-le-mans.jpg" alt="Green 1934 Singer 9 Le Mans open tourer with black wings and chrome headlamps, parked on a tree-lined street" width="1600" height="900" loading="lazy">
+              <p id="matric-3-caption">[School] matric dance · 1934 Singer 9 Le Mans</p>
+              <div class="btn-row">
+                <a class="btn" href="cars.html#singer-9-le-mans">See this car<span class="sr-only">: the 1934 Singer 9 Le Mans</span></a>
+                <button class="btn btn-ghost" commandfor="matric-3" command="close" autofocus>Close</button>
+              </div>
+            </dialog>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="wrap">
+        <h2>Is your date still free?</h2>
+        <!-- TODO: replace placeholder phone number and email -->
+        <div class="btn-row">
+          <a class="btn" href="https://wa.me/27820000000?text=Hi%20Grampas%20Garage%2C%20I%27d%20like%20to%20check%20a%20date.%0ADate%3A%20%0AWedding%20or%20matric%20dance%3A%20%0APick-up%20and%20finish%20times%3A%20%0APick-up%20address%3A%20">WhatsApp us</a>
+          <a class="btn btn-ghost" href="tel:+27820000000">Call 082 000 0000</a>
+          <a class="btn btn-ghost" href="mailto:bookings@example.com">Email us</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <img class="badge" src="images/logo.jpg" alt="Grampas Garage logo" width="112" height="112">
+        <p>Chauffeur-driven classic British cars for weddings and matric dances.</p>
+      </div>
+      <nav aria-label="Footer">
+        <h2 class="footer-title">Explore</h2>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="cars.html">Cars</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2 class="footer-title">Book</h2>
+        <!-- TODO: replace placeholder phone number and email -->
+        <ul>
+          <li><a href="tel:+27820000000">082 000 0000</a></li>
+          <li><a href="https://wa.me/27820000000?text=Hi%20Grampas%20Garage%2C%20I%27d%20like%20to%20check%20a%20date.%0ADate%3A%20%0AWedding%20or%20matric%20dance%3A%20%0APick-up%20and%20finish%20times%3A%20%0APick-up%20address%3A%20">WhatsApp</a></li>
+          <li><a href="mailto:bookings@example.com">bookings@example.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap footer-base">
+      <p>&copy; 2026 Grampas Garage</p>
+    </div>
+  </footer>
+  <a class="btn whatsapp-bar" href="https://wa.me/27820000000?text=Hi%20Grampas%20Garage%2C%20I%27d%20like%20to%20check%20a%20date.%0ADate%3A%20%0AWedding%20or%20matric%20dance%3A%20%0APick-up%20and%20finish%20times%3A%20%0APick-up%20address%3A%20">WhatsApp to check your date</a>
+</body>
+</html>

@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
+  <a class="btn skip-link" href="#main">Skip to content</a>
   <!-- shortcut: header/footer copied per page; move to a static site generator if pages grow past ~6 -->
   <header class="site-header">
     <div class="wrap">
@@ -20,7 +21,8 @@
       <nav class="site-nav" aria-label="Main">
         <ul>
           <li><a href="index.html">Home</a></li>
-          <li><a href="cars.html">Our Cars</a></li>
+          <li><a href="cars.html">Cars</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
           <li><a href="about.html">About</a></li>
           <li><a href="contact.html" aria-current="page">Contact</a></li>
         </ul>
@@ -28,7 +30,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main">
     <section class="page-title">
       <div class="wrap">
         <p class="eyebrow">Bookings</p>
@@ -43,8 +45,8 @@
           <h2>Get in touch</h2>
           <!-- TODO: replace placeholder phone number, email, area and hours -->
           <div class="btn-row">
-            <a class="btn" href="tel:+27820000000">Call us</a>
-            <a class="btn btn-ghost" href="https://wa.me/27820000000?text=Hi%20Grampas%20Garage%2C%20I%27d%20like%20to%20check%20a%20date%3A%20">WhatsApp us</a>
+            <a class="btn" href="https://wa.me/27820000000?text=Hi%20Grampas%20Garage%2C%20I%27d%20like%20to%20check%20a%20date.%0ADate%3A%20%0AWedding%20or%20matric%20dance%3A%20%0APick-up%20and%20finish%20times%3A%20%0APick-up%20address%3A%20">WhatsApp us</a>
+            <a class="btn btn-ghost" href="tel:+27820000000">Call us</a>
             <a class="btn btn-ghost" href="mailto:bookings@example.com">Email us</a>
           </div>
           <dl class="details">
@@ -77,7 +79,8 @@
         <h2 class="footer-title">Explore</h2>
         <ul>
           <li><a href="index.html">Home</a></li>
-          <li><a href="cars.html">Our Cars</a></li>
+          <li><a href="cars.html">Cars</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
           <li><a href="about.html">About</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
@@ -87,7 +90,7 @@
         <!-- TODO: replace placeholder phone number and email -->
         <ul>
           <li><a href="tel:+27820000000">082 000 0000</a></li>
-          <li><a href="https://wa.me/27820000000">WhatsApp</a></li>
+          <li><a href="https://wa.me/27820000000?text=Hi%20Grampas%20Garage%2C%20I%27d%20like%20to%20check%20a%20date.%0ADate%3A%20%0AWedding%20or%20matric%20dance%3A%20%0APick-up%20and%20finish%20times%3A%20%0APick-up%20address%3A%20">WhatsApp</a></li>
           <li><a href="mailto:bookings@example.com">bookings@example.com</a></li>
         </ul>
       </div>
@@ -96,6 +99,6 @@
       <p>&copy; 2026 Grampas Garage</p>
     </div>
   </footer>
-  <a class="btn whatsapp-bar" href="https://wa.me/27820000000?text=Hi%20Grampas%20Garage%2C%20I%27d%20like%20to%20check%20a%20date%3A%20">WhatsApp to check your date</a>
+  <a class="btn whatsapp-bar" href="https://wa.me/27820000000?text=Hi%20Grampas%20Garage%2C%20I%27d%20like%20to%20check%20a%20date.%0ADate%3A%20%0AWedding%20or%20matric%20dance%3A%20%0APick-up%20and%20finish%20times%3A%20%0APick-up%20address%3A%20">WhatsApp to check your date</a>
 </body>
 </html>
