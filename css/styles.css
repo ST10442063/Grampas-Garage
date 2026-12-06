@@ -393,6 +393,8 @@ a { color: var(--color-link); text-underline-offset: 0.2em; }
 /* 4 items: 1, then 2x2, then 4 across, so no lone item on a row */
 @media (min-width: 600px) { .grid-4 { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 1000px) { .grid-4 { grid-template-columns: repeat(4, 1fr); } }
+/* Our Cars photo cards: 1, then 2 across, so the specs, price and Enquire have room */
+@media (min-width: 600px) { .grid-2 { grid-template-columns: repeat(2, 1fr); } }
 /* 6 cars: 1, then 2 across, then 3 across */
 @media (min-width: 600px) { .grid-3 { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 1000px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
@@ -401,6 +403,15 @@ a { color: var(--color-link); text-underline-offset: 0.2em; }
 .panel { background: var(--panel-bg); border: var(--panel-border); border-top: var(--panel-top); border-radius: var(--radius-sm); padding: var(--panel-padding); }
 .panel p { margin: 0; }
 .icon { width: var(--size-tap); height: var(--size-tap); margin-bottom: var(--space-5); color: var(--color-heading); }
+
+/* ============ REVIEWS ============ */
+/* Customers' own words in panels: one column at a readable width, then 3 across (About) */
+.reviews { display: grid; gap: var(--space-gap); max-width: var(--width-prose); margin: 0 auto; }
+@media (min-width: 900px) { .reviews { grid-template-columns: repeat(3, 1fr); max-width: none; } }
+.review { display: flex; flex-direction: column; gap: var(--space-5); margin: 0; }
+.review blockquote { flex: 1; margin: 0; font-size: var(--font-size-md); }
+.review figcaption { font-weight: var(--font-weight-semibold); }
+.review figcaption span { display: block; font-size: var(--font-size-sm); font-weight: var(--font-weight-regular); color: var(--color-text-muted); }
 
 /* ============ CAR CARD ============ */
 /* Wide photo, then the car's name, specs, and price beside Enquire */
