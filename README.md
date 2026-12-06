@@ -20,14 +20,7 @@ It is plain HTML and CSS with no build step. Open any `.html` file in a browser 
 
 Every spot that still needs real details has a `<!-- TODO: ... -->` comment. Search all files for `TODO` and work through them.
 
-Use find-and-replace across all files for these:
-
-| Placeholder | Replace with |
-|---|---|
-| `your-instagram-name` | Your Instagram name (About page) |
-| `your-facebook-page` | Your Facebook page name (About page) |
-
-Other placeholders:
+Placeholders still to fill:
 - **Cars** (`cars.html`, plus the cards and list on `index.html`): the name, colour, seats, minimum hours (`__`) and hourly rate (`R____`).
 - **Photos**: put each photo in `images/` (e.g. `images/jaguar.jpg`). Cars without a photo are listed under the photo cards on Our Cars and on the home page. When a car gets a photo, copy a car card for it, point its `<img>` at the new file, write `alt` text that describes the photo, and take the car out of both lists. Wide photos (about 1600×1067) fill the card best; `style="object-position: 50% 80%"` on the `<img>` moves the crop.
 - **Gallery** (`gallery.html`): the photos are stand-ins. The note above the weddings shows how to add a real photo; any shape works, since the tile crops it and the big view shows all of it.
